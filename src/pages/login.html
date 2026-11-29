@@ -1,18 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Page<title>
-    <link rel="stylesheet" href="/src/styles/login.css">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="/src/styles/style.css">
 </head>
+
 <body>
-    <h2>Log in</h2>
-    <form>
-        <input type="text" id="korisnicko-ime-login" placeholder="Korisniscko ime" name="korisnickoime-login" required>
-        <input type="password" id="password-login" placeholder="Lozinka" name="password-login" required>
-<button type="submit">Log in</button>
-<p>{message}</p>
-    </form>
+    <div class='login-container'>
+        <h2 class='login-text'>Dobrodosli nazad</h2>
+        <h3 class = 'login-subtext'>Uloguj se svoj EcoWatch account</h3>
+
+        <form class='login-form'>
+            <h4>Korisniscko ime</h4>
+            <input class='login-input' type="text" id="korisnicko-ime-login" placeholder="Korisniscko ime"
+                name="korisnickoime-login" required>
+            <h4>Lozinka</h4>
+            <input class='login-input' type="password" id="password-login" placeholder="Lozinka" name="password-login"
+                required>
+            <button class='login-button' type="submit"><h5>Log in</h5></button>
+        </form>
+
+        <hr>
+        <h2 class = 'login-new-to-text'>Prvi put koristis EcoWatch?</h2>
+         <button class='login-new-to-button' type="submit"><a href = '/src/pages/register.html'>Registruj se</a></button>
+    </div>
 </body>
+
 </html>
