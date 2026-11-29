@@ -46,10 +46,12 @@ export default function Register() {
     <form onSubmit={handleSubmit} style={{ maxWidth: 320, margin: "40px auto", display: "grid", gap: 12 }}>
       <h2>Registracija</h2>
 
-      <input name="ime" placeholder="Ime" value={form.ime} onChange={handleChange} required maxLength={40} />
-      <input name="prezime" placeholder="Prezime" value={form.prezime} onChange={handleChange} required maxLength={40} />
-      <input name="mail" type="email" placeholder="Email" value={form.mail} onChange={handleChange} required maxLength={100} />
-      <input name="korisnickoime" placeholder="Korisničko ime" value={form.korisnickoime} onChange={handleChange} required maxLength={40} />
+      // Form fields for user registration, including first name, last name, email, username, and password.
+      // Set minlength for everything except password to 3 chars
+      <input name="ime" placeholder="Ime" value={form.ime} onChange={handleChange} required minLength={3} maxLength={40} />
+      <input name="prezime" placeholder="Prezime" value={form.prezime} onChange={handleChange} required minLength={3} maxLength={40} />
+      <input name="mail" type="email" placeholder="Email" value={form.mail} onChange={handleChange} required minLength={3} maxLength={100} />
+      <input name="korisnickoime" placeholder="Korisničko ime" value={form.korisnickoime} onChange={handleChange} required minLength={3} maxLength={40} />
       <input name="lozinka" type="password" placeholder="Lozinka (min. 8 karaktera)" value={form.lozinka} onChange={handleChange} required minLength={8} maxLength={128} />
 
       <button disabled={loading}>{loading ? "Šaljem..." : "Registruj se"}</button>
