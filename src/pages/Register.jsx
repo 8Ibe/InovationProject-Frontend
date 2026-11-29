@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 const API = import.meta.env.VITE_API_URL;
+console.log("API URL:", API);
 
 const empty = { ime: "", prezime: "", mail: "", korisnickoime: "", lozinka: "" };
 
@@ -18,7 +19,7 @@ export default function Register() {
     setMessage("");
 
     try {
-      const res = await fetch(`${API}/korisnici`, {   
+      const res = await fetch(`${API}/korisnici`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
@@ -31,9 +32,10 @@ export default function Register() {
       } else if (Array.isArray(data?.detail)) {
         setMessage(data.detail.map((d) => `${d.loc.at(-1)}: ${d.msg}`).join(" | "));
       } else {
-        setMessage(data?.detail || "Greška");
+        setMessage(`Greška ${res.status}: ${data?.detail || res.statusText || "bez poruke"}`);
       }
-    } catch {
+    } catch (err) {
+      console.error(err);
       setMessage("Ne mogu da stignem do servera");
     } finally {
       setLoading(false);
