@@ -1,4 +1,4 @@
-const API_URL = import.meta.env?.VITE_API_URL || "http://localhost:8000"
+const API_URL = "https://inovationproject-backend.onrender.com"
 
 const form = document.getElementById("register-form")
 
