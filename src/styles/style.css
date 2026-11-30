@@ -1,6 +1,4 @@
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
     font-family: 'Times New Roman', Times, serif;
 }
@@ -8,10 +6,37 @@
 body {
     background-color: #EADEDA;
     min-height: 100vh;
-    display: flex;
+    /* display: flex; 
     justify-content: center;
-    align-items: center;
+    align-items: center; */
     font-family: system-ui, sans-serif;
+}
+
+#nav-container{
+    background-color: #823329;
+    display: flex;
+    flex-direction: row;
+}
+
+nav {
+padding: 15px 0px 10px 10px;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+    margin: 5px;
+}
+
+img {
+    width: 50px;
+    height: 50px;
+}
+
+footer {
+background-color: #823329;
+color: white;
+padding: 15px;
 }
 
 .login-container {
@@ -44,11 +69,12 @@ body {
     border-radius: 12px;
     font-size: 1rem;
     background-color: #fff;
+    margin-top: -10px;
 }
 
 .login-button {
     width: 100%;
-    padding: 10px;
+    height: 3rem;
     border: solid black 1px;
     border-radius: 12px;
     font-size: 1rem;
