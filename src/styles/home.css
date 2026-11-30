@@ -1,0 +1,83 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000001;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 20px;
+    font-family: system-ui, sans-serif;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+
+
+.container a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.7rem;
+    margin: 20px;
+    margin-left: 10vh;
+}
+
+
+.kartica:hover {
+    background-color: #6a6a6a;
+    border-radius: 20px;
+    padding: 5px;
+}
+
+.container a img {
+    width: 24px;
+    height: 24px;
+}
+
+.container a:first-child img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    filter: none;
+
+}
+
+.color {
+    color: white;
+}
+
+
+.container button {
+    padding: 5px;
+    border-radius: 20px;
+    border: none;
+    margin-left: 10vh;
+    margin-top: 400px;
+    position: relative;
+    width: 220px;
+    height: 52px;
+    cursor: pointer;
+}
+
+.container button h4 {
+    font-size: large
+}
+
+.container button:hover {
+    color: rgb(255, 46, 91);
+    transform: scale(1.1);
+}
