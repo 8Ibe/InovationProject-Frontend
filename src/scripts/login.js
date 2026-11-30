@@ -20,7 +20,7 @@ form.addEventListener("submit", async (e) => {
         if (res.ok) {
             const korisnik = await res.json()
             localStorage.setItem("korisnik", JSON.stringify(korisnik));
-            window.location.href = "/src/pages/index.html"
+            window.location.href = "/index.html"
             return;
         }
 
