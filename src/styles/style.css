@@ -1,16 +1,12 @@
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
     font-family: 'Times New Roman', Times, serif;
 }
 
 body {
-    background-color: #EADEDA;
+    background-color: #000001;
+    color: white;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     font-family: system-ui, sans-serif;
 }
 
@@ -44,20 +40,23 @@ body {
     border-radius: 12px;
     font-size: 1rem;
     background-color: #fff;
+    margin-top: -10px;
 }
 
 .login-button {
     width: 100%;
-    padding: 10px;
+    height: 15%;
+    padding: -10px;
     border: solid black 1px;
     border-radius: 12px;
-    font-size: 1rem;
-    background-color: #8A3033;
+    font-size: 16px;
+    background-color: white;
     cursor: pointer;
+    margin-top: 20px;
 }
 
 .login-button:hover {
-    background-color: #823329;
+    background-color: aliceblue;
 }
 
 .login-container hr {
@@ -121,12 +120,12 @@ body {
     border: solid black 1px;
     border-radius: 12px;
     font-size: 1rem;
-    background-color: #8A3033;
+    background-color: white;
     cursor: pointer;
 }
 
 .register-button:hover {
-    background-color: #823329;
+    background-color: aliceblue;
 }
 
 .register-container hr {
