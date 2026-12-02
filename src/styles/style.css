@@ -7,7 +7,13 @@ body {
     background-color: #000001;
     color: white;
     min-height: 100vh;
+    margin: 0; /* Uklanja podrazumevani razmak ivica pregledača */
     font-family: system-ui, sans-serif;
+    
+    /* Centriranje sadržaja na sredinu ekrana */
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .login-container {
@@ -15,8 +21,11 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 24px;
-    width: 120%;
+    width: 90%;
     max-width: 350px;
+    background-color: #030312;
+    padding: 24px 20px;
+    border-radius: 16px;
 }
 
 .login-form {
@@ -45,8 +54,7 @@ body {
 
 .login-button {
     width: 100%;
-    height: 15%;
-    padding: -10px;
+    padding: 2px; 
     border: solid black 1px;
     border-radius: 12px;
     font-size: 16px;
@@ -86,15 +94,18 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 24px;
-    width: 120%;
-    max-width: 350px;
+    gap: 14px;
+    width: 90%;
+    max-width: 450px;
+    background-color: #030312;
+    padding: 24px 20px;
+    border-radius: 16px;
 }
 
 .register-form {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 5px;
     width: 100%;
 }
 
@@ -116,7 +127,7 @@ body {
 
 .register-button {
     width: 100%;
-    padding: 10px;
+    padding: 1px;
     border: solid black 1px;
     border-radius: 12px;
     font-size: 1rem;
@@ -135,6 +146,12 @@ body {
 h5 {
     color: white;
     font-size: larger;
+}
+
+h4 {
+    color: white;
+    font-size: larger;
+    margin: 5px;
 }
 
 .register-already-have-account-button {
