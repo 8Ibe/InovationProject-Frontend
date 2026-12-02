@@ -7,10 +7,8 @@ body {
     background-color: #000001;
     color: white;
     min-height: 100vh;
-    margin: 0; /* Uklanja podrazumevani razmak ivica pregledača */
+    margin: 0; 
     font-family: system-ui, sans-serif;
-    
-    /* Centriranje sadržaja na sredinu ekrana */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -22,7 +20,7 @@ body {
     align-items: center;
     gap: 24px;
     width: 90%;
-    max-width: 350px;
+    max-width: 450px;
     background-color: #030312;
     padding: 24px 20px;
     border-radius: 16px;
