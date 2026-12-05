@@ -60,7 +60,7 @@ body {
     gap: 16px;
     width: 90%;
     max-width: 420px;
-    background-color: var(--c-teal);
+    background-color: var(--c-teal-70);
     border: 1px solid var(--border-dark);
     border-radius: 16px;
     padding: 32px 24px;
@@ -98,6 +98,7 @@ body {
 .login-input:focus,
 .register-input:focus {
     border: 2px solid var(--c-pink);
+    background-color: #ffe88ee9;
 }
 
 .login-input::placeholder,
@@ -133,9 +134,9 @@ body {
 
 h4,
 h5 {
-    color: var(--text-muted);
-    font-size: 1rem;
-    font-weight: 400;
+    color: var(--c-pink);
+    font-size: 1.2rem;
+    font-weight: 600;
     margin: 4px 0;
 }
 
@@ -145,8 +146,8 @@ h5 {
     padding: 12px;
     font-size: 1rem;
     font-weight: 700;
-    background-color: var(--c-light);
-    border: 1px solid var(--border-dark);
+    background-color: white;
+    border: 1px solid var(--border-input);
     border-radius: 12px;
     cursor: pointer;
 }
