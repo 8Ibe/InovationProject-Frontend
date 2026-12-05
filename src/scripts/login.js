@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000" 
+const API_URL = "http://127.0.0.1:8000"
 
 const form = document.getElementById("login-form")
 
@@ -18,9 +18,10 @@ form.addEventListener("submit", async (e) => {
         });
 
         if (res.ok) {
-            const korisnik = await res.json()
+            const korisnik = await res.json();
             localStorage.setItem("korisnik", JSON.stringify(korisnik));
-            window.location.href = "/index.html"
+            localStorage.setItem("idkorisnika", korisnik.idkorisnika);
+            window.location.href = "/index.html";
             return;
         }
 
