@@ -2,6 +2,8 @@
 const prozor = $("postavke-dialog");
 const profil = $("profil-forma");
 const POLJA = ["ime", "prezime", "mail", "korisnickoime"];
+const MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const DOZVOLJENE_SLIKE = ["image/jpeg", "image/png", "image/webp"];
 
 // Prijavljen vidi Podešavanja i Odjavu, gost vidi Prijavu i Registraciju
 $("postavke").hidden = !mojId;
@@ -41,6 +43,7 @@ $("avatar-fajl").addEventListener("change", async (e) => {
     const fajl = e.target.files[0];
     if (!fajl) return;
     try {
+        if (!DOZVOLJENE_SLIKE.includes(fajl.type)) throw new Error("Dozvoljene su samo JPG, PNG i WebP slike.");
         if (fajl.size > 5 * 1024 * 1024) throw new Error("Slika mora biti manja od 5 MB.");
         $("poruka").textContent = "Otpremanje...";
         const { url } = await api("/upload", { method: "POST", headers: { "Content-Type": fajl.type }, body: fajl });
@@ -78,10 +81,29 @@ $("zatvori-postavke").addEventListener("click", () => prozor.close());
 
 profil.addEventListener("submit", async (e) => {
     e.preventDefault();
+
+    const podaci = {};
+    for (const p of POLJA) {
+        podaci[p] = profil.elements[p].value.trim();
+        if (!podaci[p]) {
+            $("poruka").textContent = "Polja ne smeju biti prazna.";
+            return;
+        }
+    }
+    if (!MAIL.test(podaci.mail)) {
+        $("poruka").textContent = "Unesi ispravan email.";
+        return;
+    }
+    const nova = profil.elements.nova.value;
+    if (nova && nova.length < 8) {
+        $("poruka").textContent = "Nova lozinka mora imati bar 8 znakova.";
+        return;
+    }
+
     try {
         const ja = await potvrdi();
-        const podaci = { uloga: ja.uloga, lozinka: profil.elements.nova.value || null };
-        POLJA.forEach((p) => (podaci[p] = profil.elements[p].value.trim()));
+        podaci.uloga = ja.uloga;
+        podaci.lozinka = nova || null;
         const novi = await api(`/korisnici/${mojId}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },

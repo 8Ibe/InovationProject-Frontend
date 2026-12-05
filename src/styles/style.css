@@ -1,11 +1,81 @@
+:root {
+    /* ===== Tema: Dan trke (podrazumevana) ===== */
+
+    /* Paleta */
+    --boja-crvena: #E4002B;
+    --boja-crvena-tamna: #BF0024;
+    --boja-plava: #0057B8;
+    --boja-plava-tamna: #003F86;
+    --boja-zlatna: #FFC72C;
+    --boja-ugalj: #101820;
+
+    /* Povrsine */
+    --boja-pozadina: #F2F5F7;
+    --boja-povrsina: #FFFFFF;
+    --boja-polje: #FFFFFF;
+
+    /* Tekst */
+    --boja-tekst: var(--boja-ugalj);
+    --boja-tekst-slaba: #5B6B7A;
+    --boja-na-primarnoj: #FFFFFF;
+    --boja-na-znacki: var(--boja-ugalj);
+
+    /* Linije i stanja */
+    --boja-ivica: rgba(16, 24, 32, 0.12);
+    --boja-ivica-jaka: rgba(16, 24, 32, 0.3);
+    --boja-hover: rgba(0, 87, 184, 0.07);
+    --boja-hover-jaka: rgba(0, 87, 184, 0.14);
+    --boja-fokus: rgba(0, 87, 184, 0.25);
+    --boja-senka: rgba(16, 24, 32, 0.1);
+
+    /* Namena boja */
+    --boja-primarna: var(--boja-crvena);
+    --boja-primarna-hover: var(--boja-crvena-tamna);
+    --boja-link: var(--boja-plava);
+    --boja-link-hover: var(--boja-plava-tamna);
+    --boja-lajk: var(--boja-crvena);
+    --boja-znacka: var(--boja-zlatna);
+    --boja-opasno: var(--boja-crvena);
+    --boja-akcent: var(--boja-plava);
+}
+
+/* ===== Tema: Nocna trka (tamna) =====
+   Ukljuci je sa <html data-theme="noc"> */
+[data-theme="noc"] {
+    --boja-pozadina: #0B1220;
+    --boja-povrsina: #121C2E;
+    --boja-polje: rgba(255, 255, 255, 0.05);
+
+    --boja-tekst: #F2F5F9;
+    --boja-tekst-slaba: rgba(242, 245, 249, 0.65);
+    --boja-na-primarnoj: #0B1220;
+    --boja-na-znacki: #0B1220;
+
+    --boja-ivica: rgba(255, 255, 255, 0.12);
+    --boja-ivica-jaka: rgba(255, 255, 255, 0.28);
+    --boja-hover: rgba(255, 255, 255, 0.07);
+    --boja-hover-jaka: rgba(77, 163, 255, 0.18);
+    --boja-fokus: rgba(200, 255, 0, 0.3);
+    --boja-senka: rgba(0, 0, 0, 0.45);
+
+    --boja-primarna: #C8FF00;
+    --boja-primarna-hover: #B2E600;
+    --boja-link: #4DA3FF;
+    --boja-link-hover: #7DBBFF;
+    --boja-lajk: #FF4D6D;
+    --boja-znacka: #FFC72C;
+    --boja-opasno: #FF4D6D;
+    --boja-akcent: #4DA3FF;
+}
+
 * {
     box-sizing: border-box;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 body {
-    background-color: #000;
-    color: #e7e9ea;
+    background-color: var(--boja-pozadina);
+    color: var(--boja-tekst);
     min-height: 100vh;
     margin: 0;
     padding: 16px 0;
@@ -22,10 +92,11 @@ body {
     gap: 16px;
     width: 90%;
     max-width: 420px;
-    background-color: #000;
-    border: 1px solid #2f3336;
+    background-color: var(--boja-povrsina);
+    border: 1px solid var(--boja-ivica);
     border-radius: 16px;
     padding: 32px 24px;
+    box-shadow: 0 12px 32px var(--boja-senka);
 }
 
 .login-form,
@@ -42,6 +113,7 @@ body {
     font-weight: 800;
     font-size: 2.2rem;
     margin: 0;
+    color: var(--boja-tekst);
 }
 
 .login-input,
@@ -49,21 +121,22 @@ body {
     width: 100%;
     padding: 14px 12px;
     font-size: 1rem;
-    color: #e7e9ea;
-    background-color: #000;
-    border: 1px solid #2f3336;
+    color: var(--boja-tekst);
+    background-color: var(--boja-polje);
+    border: 1px solid var(--boja-ivica);
     border-radius: 8px;
     outline: none;
 }
 
 .login-input:focus,
 .register-input:focus {
-    border-color: #1d9bf0;
+    border-color: var(--boja-akcent);
+    box-shadow: 0 0 0 3px var(--boja-fokus);
 }
 
 .login-input::placeholder,
 .register-input::placeholder {
-    color: #71767b;
+    color: var(--boja-tekst-slaba);
 }
 
 .login-button,
@@ -73,8 +146,8 @@ body {
     margin-top: 8px;
     font-size: 1rem;
     font-weight: 700;
-    color: #fff;
-    background-color: #ff2e5b;
+    color: var(--boja-na-primarnoj);
+    background-color: var(--boja-primarna);
     border: 0;
     border-radius: 999px;
     cursor: pointer;
@@ -82,19 +155,19 @@ body {
 
 .login-button:hover,
 .register-button:hover {
-    filter: brightness(1.1);
+    background-color: var(--boja-primarna-hover);
 }
 
 .login-container hr,
 .register-container hr {
     width: 100%;
     border: 0;
-    border-top: 1px solid #2f3336;
+    border-top: 1px solid var(--boja-ivica);
 }
 
 h4,
 h5 {
-    color: #71767b;
+    color: var(--boja-tekst-slaba);
     font-size: 1rem;
     font-weight: 400;
     margin: 4px 0;
@@ -106,26 +179,32 @@ h5 {
     padding: 12px;
     font-size: 1rem;
     font-weight: 700;
+    color: var(--boja-tekst);
     background-color: transparent;
-    border: 1px solid #536471;
+    border: 1px solid var(--boja-ivica-jaka);
     border-radius: 999px;
     cursor: pointer;
 }
 
 .login-new-to-button:hover,
 .register-already-have-account-button:hover {
-    background-color: #16181c;
+    background-color: var(--boja-hover);
 }
 
 .login-new-to-button a,
 .register-already-have-account-button a {
     display: block;
-    color: #1d9bf0;
+    color: var(--boja-link);
     text-decoration: none;
 }
 
-/* da autofill ne oboji polja u belo */
+.login-new-to-button a:hover,
+.register-already-have-account-button a:hover {
+    color: var(--boja-link-hover);
+    text-decoration: underline;
+}
+
 input:-webkit-autofill {
-    -webkit-text-fill-color: #e7e9ea;
-    -webkit-box-shadow: 0 0 0 100px #000 inset;
+    -webkit-text-fill-color: var(--boja-tekst);
+    -webkit-box-shadow: 0 0 0 100px var(--boja-polje) inset;
 }

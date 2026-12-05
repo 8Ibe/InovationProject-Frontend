@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register Page</title>
     <link rel="stylesheet" href="../styles/style.css">
+    <link rel="icon" href="/src/photos/logo.jpg">
 </head>
 
 <body>
@@ -27,7 +28,7 @@
                 name="mail" required>
             <h4>Lozinka</h4>
             <input class='register-input' type="password" id="lozinka" placeholder="******"
-                name="lozinka" required>
+                name="lozinka" minlength="8" maxlength="128" autocomplete="new-password" required>
 
             <hr>
 

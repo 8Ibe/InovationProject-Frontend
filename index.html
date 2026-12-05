@@ -16,13 +16,82 @@
     <div class="layout">
         <nav class="container">
             <a href="/index.html"><img class="logo" src="/src/photos/logo.jpg" alt="logo"></a>
-            <a class="kartica" id="nav-home" href="/index.html"><span>🏠</span><b>Početna</b></a>
-            <a class="kartica" id="nav-moje" href="/index.html?moje=1"><span>👤</span><b>Moje objave</b></a>
-            <button type="button" class="kartica" id="obavestenja" hidden><span>🔔</span><b>Obaveštenja</b><i id="znacka" hidden></i></button>
-            <button type="button" class="kartica" id="postavke" hidden><span>⚙️</span><b>Podešavanja</b></button>
-            <a class="kartica gost" href="/src/pages/login.html" hidden><span>🔑</span><b>Prijava</b></a>
-            <a class="kartica gost" href="/src/pages/register.html" hidden><span>📝</span><b>Registracija</b></a>
-            <button type="button" class="kartica" id="odjava"><span>🚪</span><b>Odjava</b></button>
+            <a class="kartica" id="nav-home" href="/index.html"><span><svg xmlns="http://www.w3.org/2000/svg"
+                        width="1em" height="1em" viewBox="0 0 1024 1024">
+                        <path d="M0 0h1024v1024H0z" fill="none" />
+                        <path fill="currentColor" fill-opacity="0.15"
+                            d="m512.1 172.6l-370 369.7h96V868H392V640c0-22.1 17.9-40 40-40h160c22.1 0 40 17.9 40 40v228h153.9V542.3H882L535.2 195.7zm434.5 422.9c-6 6-13.1 10.8-20.8 13.9c7.7-3.2 14.8-7.9 20.8-13.9m-887-34.7c5 30.3 31.4 53.5 63.1 53.5h.9c-31.9 0-58.9-23-64-53.5m-.9-10.5v-1.9zm.1-2.6c.1-3.1.5-6.1 1-9.1c-.6 2.9-.9 6-1 9.1" />
+                        <path fill="currentColor"
+                            d="M951 510c0-.1-.1-.1-.1-.2l-1.8-2.1c-.1-.1-.2-.3-.4-.4c-.7-.8-1.5-1.6-2.2-2.4L560.1 118.8l-25.9-25.9a31.5 31.5 0 0 0-44.4 0L77.5 505a63.6 63.6 0 0 0-16 26.6l-.6 2.1l-.3 1.1l-.3 1.2c-.2.7-.3 1.4-.4 2.1c0 .1 0 .3-.1.4c-.6 3-.9 6-1 9.1v3.3c0 .5 0 1 .1 1.5c0 .5 0 .9.1 1.4c0 .5.1 1 .1 1.5c0 .6.1 1.2.2 1.8c0 .3.1.6.1.9l.3 2.5v.1c5.1 30.5 32.2 53.5 64 53.5h42.5V940h691.7V614.3h43.4c8.6 0 16.9-1.7 24.5-4.9s14.7-7.9 20.8-13.9a63.6 63.6 0 0 0 18.7-45.3c0-14.7-5-28.8-14.3-40.2M568 868H456V664h112zm217.9-325.7V868H632V640c0-22.1-17.9-40-40-40H432c-22.1 0-40 17.9-40 40v228H238.1V542.3h-96l370-369.7l23.1 23.1L882 542.3z" />
+                    </svg>
+                </span><b>Početna</b></a>
+            <a class="kartica" id="nav-moje" href="/index.html?moje=1"><span><svg xmlns="http://www.w3.org/2000/svg"
+                        width="1.13em" height="1em" viewBox="0 0 36 32">
+                        <path d="M0 0h36v32H0z" fill="none" />
+                        <path fill="currentColor"
+                            d="M.5 31.983a.503.503 0 0 0 .612-.354c1.03-3.843 5.216-4.839 7.718-5.435c.627-.149 1.122-.267 1.444-.406c2.85-1.237 3.779-3.227 4.057-4.679a.5.5 0 0 0-.165-.473c-1.484-1.281-2.736-3.204-3.526-5.416a.5.5 0 0 0-.103-.171c-1.045-1.136-1.645-2.337-1.645-3.294c0-.559.211-.934.686-1.217a.5.5 0 0 0 .243-.408C10.042 5.036 13.67 1.026 18.12 1l.107.007c4.472.062 8.077 4.158 8.206 9.324a.5.5 0 0 0 .178.369c.313.265.459.601.459 1.057c0 .801-.427 1.786-1.201 2.772a.5.5 0 0 0-.084.158c-.8 2.536-2.236 4.775-3.938 6.145a.5.5 0 0 0-.178.483c.278 1.451 1.207 3.44 4.057 4.679c.337.146.86.26 1.523.403c2.477.536 6.622 1.435 7.639 5.232a.5.5 0 0 0 .966-.26c-1.175-4.387-5.871-5.404-8.393-5.95c-.585-.127-1.09-.236-1.336-.344c-1.86-.808-3.006-2.039-3.411-3.665c1.727-1.483 3.172-3.771 3.998-6.337c.877-1.14 1.359-2.314 1.359-3.317c0-.669-.216-1.227-.644-1.663C27.189 4.489 23.19.076 18.227.005l-.149-.002c-4.873.026-8.889 4.323-9.24 9.83c-.626.46-.944 1.105-.944 1.924c0 1.183.669 2.598 1.84 3.896c.809 2.223 2.063 4.176 3.556 5.543c-.403 1.632-1.55 2.867-3.414 3.676c-.241.105-.721.22-1.277.352c-2.541.604-7.269 1.729-8.453 6.147a.5.5 0 0 0 .354.612" />
+                    </svg>
+                </span><b>Moje objave</b></a>
+            <button type="button" class="kartica" id="obavestenja" hidden><span><svg xmlns="http://www.w3.org/2000/svg"
+                        width="1em" height="1em" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                            <path
+                                d="M12.721 5.003L11.255 5c-3.344-.008-6.247 2.709-6.27 6v3.79c0 .79-.1 1.561-.531 2.218l-.287.438C3.73 18.11 4.2 19 4.985 19h14.03c.785 0 1.254-.89.818-1.554l-.287-.438c-.43-.657-.531-1.429-.531-2.219v-3.788c-.04-3.292-2.95-5.99-6.294-5.998M15 19a3 3 0 1 1-6 0" />
+                            <path d="M12 2a2 2 0 0 1 2 2v1h-4V4a2 2 0 0 1 2-2" />
+                        </g>
+                    </svg>
+                </span><b>Obaveštenja</b><i id="znacka" hidden></i></button>
+            <button type="button" class="kartica" id="postavke" hidden><span><svg xmlns="http://www.w3.org/2000/svg"
+                        width="1em" height="1em" viewBox="0 0 48 48">
+                        <path d="M0 0h48v48H0z" fill="none" />
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                            d="M39.23 26a17 17 0 0 0 .14-2a17 17 0 0 0-.14-2l4.33-3.39a1 1 0 0 0 .25-1.31l-4.1-7.11a1 1 0 0 0-1.25-.44l-5.11 2.06a15.7 15.7 0 0 0-3.46-2l-.77-5.43a1 1 0 0 0-1-.86H19.9a1 1 0 0 0-1 .86l-.77 5.43a15.4 15.4 0 0 0-3.46 2L9.54 9.75a1 1 0 0 0-1.25.44l-4.1 7.11a1 1 0 0 0 .25 1.31L8.76 22a17 17 0 0 0-.14 2a17 17 0 0 0 .14 2l-4.32 3.39a1 1 0 0 0-.25 1.31l4.1 7.11a1 1 0 0 0 1.25.44l5.11-2.06a15.7 15.7 0 0 0 3.46 2l.77 5.43a1 1 0 0 0 1 .86h8.2a1 1 0 0 0 1-.86l.77-5.43a15.4 15.4 0 0 0 3.46-2l5.11 2.06a1 1 0 0 0 1.25-.44l4.1-7.11a1 1 0 0 0-.25-1.31ZM24 31.18A7.18 7.18 0 1 1 31.17 24A7.17 7.17 0 0 1 24 31.18"
+                            stroke-width="1" />
+                    </svg>
+                </span><b>Podešavanja</b></button>
+            <a class="kartica gost" href="/src/pages/login.html" hidden><span><svg xmlns="http://www.w3.org/2000/svg"
+                        width="1em" height="1em" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <g fill="none">
+                            <path fill="currentColor"
+                                d="M14.9 14.7a6.48 6.48 0 1 0-5.75-3.46L2.5 17.5v4.83h4.62V19.5h3.06v-2.81l2.4-2.4q1.09.42 2.32.43"
+                                opacity="0.2" />
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M9.04 11.17a7 7 0 0 1-.63-2.8a6.48 6.48 0 1 1 4.19 5.92" />
+                            <path fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="1.5" d="M15.89 8.02a1 1 0 1 1-2 0a1 1 0 0 1 2 0" />
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="m9.02 11.2l-5.35 5.35c-.58.58-.87.86-1.02 1.23s-.15.78-.15 1.6v1.01c0 .94 0 1.42.29 1.7c.3.3.76.3 1.7.3h1.18c.4 0 .61 0 .78-.06a1 1 0 0 0 .6-.6c.06-.16.06-.37.06-.78c0-.4 0-.61.06-.78a1 1 0 0 1 .6-.6c.16-.06.37-.06.78-.06h.1c.52 0 .77 0 .97-.09a1 1 0 0 0 .5-.5c.08-.2.08-.45.08-.96v-.47c0-.41 0-.62.08-.8s.22-.33.5-.62l1.77-1.76" />
+                        </g>
+                    </svg>
+                </span><b>Prijava</b></a>
+            <a class="kartica gost" href="/src/pages/register.html" hidden><span><svg xmlns="http://www.w3.org/2000/svg"
+                        width="1em" height="1em" viewBox="0 0 48 48">
+                        <path d="M0 0h48v48H0z" fill="none" />
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                            d="M35.3 15.172H12.664c-.758 0-1.372.614-1.372 1.372V39.18c0 .758.614 1.372 1.371 1.372H35.3c.757 0 1.372-.614 1.372-1.372V16.544c0-.758-.615-1.372-1.372-1.372"
+                            stroke-width="1" />
+                        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1">
+                            <path
+                                d="m36.54 34.844l2.08.218a1.37 1.37 0 0 0 1.507-1.221l2.365-22.512a1.37 1.37 0 0 0-1.22-1.508L18.758 7.455a1.37 1.37 0 0 0-1.508 1.221l-.675 6.424" />
+                            <path
+                                d="M17.084 10.39L6.728 11.48c-.753.08-1.3.754-1.22 1.508l2.369 22.511c.08.754.754 1.3 1.508 1.221l1.768-.186m5.381-15.293H31.43m-14.896 4.414H31.43M16.534 30.07H31.43m-14.896 4.414h6.896" />
+                        </g>
+                    </svg>
+                </span><b>Registracija</b></a>
+            <button type="button" class="kartica" id="odjava"><span><svg xmlns="http://www.w3.org/2000/svg" width="1em"
+                        height="1em" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <g fill="none">
+                            <path fill="currentColor"
+                                d="M5.11 8.68c0-2.83 0-4.24.88-5.12s2.3-.88 5.12-.88h1.78c2.83 0 4.24 0 5.12.88s.88 2.3.88 5.12v12.7H5.1z"
+                                opacity="0.2" />
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M18.89 21.12V8.68c0-2.83 0-4.24-.88-5.12s-2.3-.88-5.12-.88H11.1c-2.83 0-4.24 0-5.12.88s-.88 2.3-.88 5.12v12.44m16.08.27H2.82M13.02 12h3.01" />
+                        </g>
+                    </svg>
+                </span><b>Odjava</b></button>
             <button type="button" class="primarno" id="post">Objavi</button>
         </nav>
 
@@ -51,7 +120,8 @@
                 <h3>Mesto starta</h3>
                 <p>Trg republike</p>
                 <p class="sivo">Lokacija maratona</p>
-                <iframe id="mapa" title="Mapa starta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
+                <iframe id="mapa" title="Mapa starta" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen hidden></iframe>
                 <a id="mapa-link" target="_blank" rel="noopener">Otvori u Google mapama</a>
             </div>
         </aside>
@@ -60,7 +130,8 @@
     <dialog id="post-dialog">
         <form id="forma">
             <input type="text" name="naziv" placeholder="Naslov" aria-label="Naslov" maxlength="80" required>
-            <textarea name="opis" placeholder="Podeli svoje iskustvo..." aria-label="Opis" maxlength="500" rows="5" required></textarea>
+            <textarea name="opis" placeholder="Podeli svoje iskustvo..." aria-label="Opis" maxlength="500" rows="5"
+                required></textarea>
             <small class="sivo" id="brojac">0 / 500</small>
             <select name="trka" aria-label="Trka">
                 <option value="">Bez trke</option>
