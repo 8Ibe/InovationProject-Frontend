@@ -1,11 +1,49 @@
+:root {
+    /* === 3-COLOR PALETTE === */
+    /* Color 1: Light neutral */
+    --c-light: #f6f7f8;
+    /* Color 2: Teal */
+    --c-teal: #38b5ab;
+    /* Color 3: Pink/red */
+    --c-pink: #ed4a6f;
+
+    /* Derived shades of the 3 base colors */
+    --c-light-90: rgba(246, 247, 248, 0.9);
+    --c-light-70: rgba(246, 247, 248, 0.7);
+    --c-light-40: rgba(246, 247, 248, 0.4);
+    --c-teal-70: rgba(56, 181, 171, 0.7);
+    --c-pink-50: rgba(237, 74, 111, 0.5);
+    --c-dark: #0d1f1e;
+
+    /* Semantic mapping */
+    --pc: var(--c-pink);
+    --sc: var(--c-teal);
+    --bg: var(--c-light);
+    --text-color: var(--c-dark);
+    --border-color: var(--c-teal-70);
+    --hover-background-color: var(--c-light-70);
+
+    /* Surfaces & borders */
+    --surface: var(--c-light);
+    --surface-hover: var(--c-light-70);
+    --border-dark: var(--c-teal-70);
+    --border-input: var(--c-teal);
+    --text-on-dark: var(--c-light);
+    --text-muted: var(--c-teal);
+    --on-primary: var(--c-light);
+    --danger: var(--c-pink);
+
+    --hover-filter: brightness(1.1);
+}
+
 * {
     box-sizing: border-box;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 body {
-    background-color: #000;
-    color: #e7e9ea;
+    background-color: var(--bg);
+    color: var(--text-color);
     min-height: 100vh;
     margin: 0;
     padding: 16px 0;
@@ -22,8 +60,8 @@ body {
     gap: 16px;
     width: 90%;
     max-width: 420px;
-    background-color: #000;
-    border: 1px solid #2f3336;
+    background-color: var(--c-teal);
+    border: 1px solid var(--border-dark);
     border-radius: 16px;
     padding: 32px 24px;
 }
@@ -42,6 +80,7 @@ body {
     font-weight: 800;
     font-size: 2.2rem;
     margin: 0;
+    color: var(--text-color);
 }
 
 .login-input,
@@ -49,21 +88,21 @@ body {
     width: 100%;
     padding: 14px 12px;
     font-size: 1rem;
-    color: #e7e9ea;
-    background-color: #000;
-    border: 1px solid #2f3336;
+    color: var(--text-color);
+    background-color: var(--c-light);
+    border: 1px solid var(--border-dark);
     border-radius: 8px;
     outline: none;
 }
 
 .login-input:focus,
 .register-input:focus {
-    border-color: #1d9bf0;
+    border: 2px solid var(--c-pink);
 }
 
 .login-input::placeholder,
 .register-input::placeholder {
-    color: #71767b;
+    color: var(--text-muted);
 }
 
 .login-button,
@@ -73,8 +112,8 @@ body {
     margin-top: 8px;
     font-size: 1rem;
     font-weight: 700;
-    color: #fff;
-    background-color: #ff2e5b;
+    color: var(--on-primary);
+    background-color: var(--pc);
     border: 0;
     border-radius: 999px;
     cursor: pointer;
@@ -82,19 +121,19 @@ body {
 
 .login-button:hover,
 .register-button:hover {
-    filter: brightness(1.1);
+    filter: var(--hover-filter);
 }
 
 .login-container hr,
 .register-container hr {
     width: 100%;
     border: 0;
-    border-top: 1px solid #2f3336;
+    border-top: 1px solid var(--border-dark);
 }
 
 h4,
 h5 {
-    color: #71767b;
+    color: var(--text-muted);
     font-size: 1rem;
     font-weight: 400;
     margin: 4px 0;
@@ -102,30 +141,30 @@ h5 {
 
 .login-new-to-button,
 .register-already-have-account-button {
-    width: 100%;
+    width: 80%;
     padding: 12px;
     font-size: 1rem;
     font-weight: 700;
-    background-color: transparent;
-    border: 1px solid #536471;
-    border-radius: 999px;
+    background-color: var(--c-light);
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
     cursor: pointer;
 }
 
 .login-new-to-button:hover,
 .register-already-have-account-button:hover {
-    background-color: #16181c;
+    filter: var(--hover-filter);
 }
 
 .login-new-to-button a,
 .register-already-have-account-button a {
     display: block;
-    color: #1d9bf0;
+    color: var(--sc);
     text-decoration: none;
 }
 
 /* da autofill ne oboji polja u belo */
 input:-webkit-autofill {
-    -webkit-text-fill-color: #e7e9ea;
-    -webkit-box-shadow: 0 0 0 100px #000 inset;
+    -webkit-text-fill-color: var(--text-color);
+    -webkit-box-shadow: 0 0 0 100px var(--c-light) inset;
 }
