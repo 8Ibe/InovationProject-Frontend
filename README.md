@@ -1,141 +1,89 @@
-# 🌍 EcoWatch
+# MaraTalk
 
-**Zajednička platforma za praćenje prirode iz vazduha – građani snimaju, naučnici analiziraju, priroda dobija glas.**
+Mala društvena mreža za trkače, posvećena 40. Beogradskom maratonu (17. i 18. april 2027). Učesnici dele iskustva sa treninga, lajkuju i komentarišu tuđe objave.
 
-> Inovativni projekat tima **[NAZIV TIMA]** za FIRST LEGO League (FLL) – [GODINA / TEMA SEZONE]
+Ovaj repozitorijum sadrži samo **frontend**: čist HTML, CSS i JavaScript, bez frameworka i bez build koraka. Za rad mu je potreban poseban backend (REST API).
 
----
+## Funkcije
 
-## 📖 O projektu
+- Registracija, prijava i odjava
+- Feed objava sa učitavanjem po 20 ("Učitaj još")
+- Nova objava: naslov, opis (do 500 znakova), trka (5K, 10K, polumaraton, maraton) i slika (JPG, PNG ili WebP, do 5 MB)
+- Lajkovi i komentari
+- Stranica "Moje objave" i brisanje sopstvenih objava
+- Obaveštenja o lajkovima i komentarima (provera na 30 s), uz opciona obaveštenja u browseru dok je stranica otvorena
+- Podešavanja naloga: izmena podataka, lozinke i profilne slike, brisanje naloga
+- Odbrojavanje do starta i mapa mesta starta (Trg republike)
+- Gosti mogu da čitaju feed i komentare, a za objave, lajkove i komentare potrebna je prijava
 
-**EcoWatch** je veb i mobilna aplikacija koja povezuje ljude koji lete dronovima (građane, škole, planinare, poljoprivrednike, volontere) sa **naučnicima i ekolozima** kojima su potrebni svež, tačan i redovan podaci sa terena.
+## Pokretanje
 
-Korisnici otpremaju snimke i fotografije sa drona. Aplikacija ih obrađuje, prepoznaje promene na terenu i prikazuje rezultate na interaktivnoj mapi. Naučnici dobijaju ogromnu bazu podataka koju sami nikada ne bi mogli da prikupe, a građani vide da njihov snimak zaista pomaže zaštiti prirode.
+Potrebni su:
 
-## ❗ Problem koji rešavamo
-
-- Naučnici nemaju dovoljno ljudi, vremena i novca da redovno obilaze velike i teško dostupne terene.
-- Promene u prirodi (požari, sečа šuma, divlje deponije, sušenje reka, erozija zemljišta, invazivne biljke) se često primete prekasno.
-- Mnogi ljudi već lete dronovima, ali njihovi snimci ostaju na telefonu i niko ih ne koristi.
-
-## 💡 Naše rešenje
-
-EcoWatch pretvara običan dron snimak u **naučni podatak**.
-
-| Za koga | Šta dobija |
-|---|---|
-| 👤 **Građani i škole** | Jednostavno otpremanje snimaka, mapa pregleda, značke i rang lista za doprinos |
-| 🔬 **Naučnici** | Pretraživa baza snimaka, vremenske serije istog terena, alati za analizu, izvoz podataka (CSV, GeoJSON) |
-| 🏛️ **Lokalna zajednica / institucije** | Upozorenja o problemima na terenu (požar, zagađenje, bespravna gradnja i sl.) |
-
-## ✨ Glavne funkcije
-
-1. **📤 Otpremanje snimaka** – video i fotografije sa drona, uz automatsko čitanje GPS lokacije, visine i vremena.
-2. **🗺️ Interaktivna mapa** – svi snimci prikazani na mapi, sa filterom po datumu, tipu terena i temi.
-3. **🤖 Automatska analiza terena** – računarski vid prepoznaje:
-   - zelene površine i zdravlje vegetacije,
-   - krčenje šuma i požarišta,
-   - otpad i divlje deponije,
-   - promene vodenih površina,
-   - eroziju i klizišta,
-   - invazivne biljne vrste.
-4. **⏳ Poređenje „pre i posle“** – klizač koji pokazuje kako se isti teren menjao tokom meseci i godina.
-5. **🚨 Upozorenja** – obaveštenje naučnicima kada se otkrije nagla promena.
-6. **🔬 Naučnički panel** – validacija podataka, komentari, izvoz podataka i grafikoni.
-7. **🏆 Gejmifikacija** – bodovi, značke i izazovi („Pokrij svoju šumu“, „Mesec čiste reke“) kako bi se ljudi vraćali.
-8. **🔒 Privatnost** – automatsko zamućivanje lica i registarskih tablica na snimcima.
-
-## 🔄 Kako radi
-
-```
- Dron snimak ─► Otpremanje ─► Obrada i analiza (AI) ─► Mapa + izveštaj
-                                         │
-                                         ├─► Naučnik proverava i potvrđuje
-                                         └─► Upozorenje ako je promena velika
-```
-
-1. Korisnik leti dronom nad terenom i otprema snimak.
-2. Aplikacija izdvaja metapodatke i poravnava snimak sa mapom.
-3. Model analizira sliku i označava šta je pronađeno.
-4. Rezultat se poredi sa ranijim snimcima iste lokacije.
-5. Naučnik pregleda, potvrđuje ili odbacuje rezultat.
-6. Potvrđeni podaci postaju deo otvorene baze za istraživanje.
-
-## 🛠️ Tehnologije (predlog)
-
-| Deo | Tehnologija |
-|---|---|
-| Front-end | React / React Native, Leaflet ili Mapbox |
-| Back-end | Python (FastAPI) ili Node.js |
-| Baza | PostgreSQL + PostGIS (geografski podaci) |
-| Skladište snimaka | Cloud storage (npr. S3 kompatibilno) |
-| Analiza slike | Python, OpenCV, PyTorch / TensorFlow |
-| Indeksi vegetacije | NDVI / VARI iz RGB i multispektralnih snimaka |
-
-> Naš prototip je napravljen kao [DEMO / MAKETA / PROTOTIP – dopuni].
-
-## 🚀 Pokretanje prototipa
+1. Backend pokrenut na `http://127.0.0.1:8000`, sa dozvoljenim CORS zahtevima sa adrese frontenda
+2. Bilo koji statički server (primer ispod koristi Python 3)
 
 ```bash
-# 1. Kloniraj repozitorijum
-git clone https://github.com/[KORISNIK]/ecowatch.git
-cd ecowatch
-
-# 2. Instaliraj zavisnosti
-npm install            # front-end
-pip install -r requirements.txt   # back-end
-
-# 3. Pokreni
-npm run dev
+git clone https://github.com/camparevic22/InovationProject-Frontend.git
+cd InovationProject-Frontend
+python3 -m http.server 5500
 ```
 
-## 🌱 Uticaj
+Zatim otvori <http://localhost:5500>.
 
-- **Ekološki:** brže otkrivanje požara, deponija i krčenja šuma.
-- **Naučni:** veća količina podataka za istraživanja i zaštitu vrsta.
-- **Društveni:** ljudi, posebno mladi, postaju aktivni čuvari prirode.
-- **Edukativni:** škole koriste aplikaciju za projekte iz biologije, geografije i informatike.
+Server mora da se pokrene iz korena projekta, jer stranice koriste apsolutne putanje (`/src/...`). Otvaranje `index.html` duplim klikom neće raditi.
 
-## 🤝 Partneri i testiranje
+## Podešavanje
 
-Razgovarali smo / planiramo razgovor sa:
-
-- [ekolog / biolog / profesor sa fakulteta – dopuni]
-- [udruženje za zaštitu prirode – dopuni]
-- [šumarsko preduzeće / nacionalni park – dopuni]
-- [piloti dronova / škola – dopuni]
-
-## 🗺️ Plan razvoja
-
-- [x] Ideja i istraživanje problema
-- [x] Razgovor sa stručnjacima
-- [ ] Prototip aplikacije
-- [ ] Testiranje sa prvim korisnicima
-- [ ] Integracija modela za prepoznavanje terena
-- [ ] Javna beta verzija
-- [ ] Saradnja sa institucijama i naučnim ustanovama
-
-## 👥 Tim
-
-| Ime | Uloga |
+| Šta | Gde |
 |---|---|
-| [Ime] | Programer |
-| [Ime] | Istraživač / komunikacija sa stručnjacima |
-| [Ime] | Dizajn aplikacije |
-| [Ime] | Prezentacija i projekat |
-| [Ime Prezime] | Trener / mentor |
+| Adresa backenda | `API` u `src/scripts/post.js`, `API_URL` u `src/scripts/login.js` i `src/scripts/register.js` |
+| Google Maps ključ (opciono) | `MAPS_KEY` u `src/scripts/dodaci.js` |
+| Datum starta za odbrojavanje | `START` u `src/scripts/post.js` |
 
-## ⚖️ Etika i bezbednost
+Adresa backenda se menja na sva tri mesta. Datumi i satnica u bočnoj koloni upisani su ručno u `index.html`.
 
-- Poštujemo zakone o letenju dronova i zabranjene zone.
-- Lične podatke i privatnost ljudi štitimo automatskim zamućivanjem.
-- Podaci o osetljivim lokacijama (npr. gnezda ugroženih vrsta) vide samo ovlašćeni naučnici.
-- Korisnik uvek zadržava autorska prava nad svojim snimcima.
+## Struktura
 
-## 📄 Licenca
+```
+.
+├── index.html           # Početna: feed, dijalozi, bočna kolona
+└── src/
+    ├── config.js        # Trenutno prazan
+    ├── pages/
+    │   ├── login.html
+    │   └── register.html
+    ├── scripts/
+    │   ├── post.js      # Zajedničke funkcije, feed, objave, lajkovi, komentari
+    │   ├── nalog.js     # Podešavanja naloga i profilna slika
+    │   ├── dodaci.js    # Mapa i obaveštenja
+    │   ├── login.js
+    │   └── register.js
+    ├── styles/
+    │   ├── home.css     # Početna
+    │   └── style.css    # Prijava i registracija
+    └── photos/          # Logo i ikonice
+```
 
-Projekat je otvorenog koda pod licencom **MIT** (promeni po potrebi).
+## API koji frontend očekuje
 
----
+| Metoda | Putanja | Namena |
+|---|---|---|
+| POST | `/korisnici` | Registracija (očekuje status 201) |
+| POST | `/login` | Prijava, vraća korisnika sa `idkorisnika` |
+| GET, PUT, DELETE | `/korisnici/{id}` | Čitanje, izmena i brisanje naloga |
+| PUT | `/korisnici/{id}/avatar` | Postavljanje ili uklanjanje profilne slike |
+| POST | `/upload` | Otpremanje slike (fajl kao telo zahteva), vraća `url` |
+| GET | `/posts?limit=&offset=&korisnik=&autor=` | Lista objava (`autor` je opcion) |
+| POST | `/posts` | Nova objava |
+| DELETE | `/posts/{id}?idkorisnika=` | Brisanje objave |
+| POST | `/posts/{id}/lajk` | Dodavanje ili uklanjanje lajka |
+| GET, POST | `/posts/{id}/komentari` | Čitanje i dodavanje komentara |
+| GET | `/notifikacije/{id}` | Obaveštenja korisnika |
 
-*Napravljeno sa ❤️ za planetu – FLL tim [NAZIV TIMA].*
+Greške se čitaju iz polja `detail` u JSON odgovoru.
+
+## Poznata ograničenja
+
+- Nema tokena ni sesije: prijavljeni korisnik se određuje preko `idkorisnika` iz `localStorage`, koji svako može da promeni. Pre javne upotrebe potrebna je prava autentifikacija na backendu.
+- Adresa backenda je lokalna i ponavlja se u tri fajla.

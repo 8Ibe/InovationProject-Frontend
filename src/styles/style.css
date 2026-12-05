@@ -1,71 +1,39 @@
 :root {
-    /* ===== Tema: Dan trke (podrazumevana) ===== */
+    /* === 3-COLOR PALETTE === */
+    /* Color 1: Light neutral */
+    --c-light: #f6f7f8;
+    /* Color 2: Teal */
+    --c-teal: #38b5ab;
+    /* Color 3: Pink/red */
+    --c-pink: #ed4a6f;
 
-    /* Paleta */
-    --boja-crvena: #E4002B;
-    --boja-crvena-tamna: #BF0024;
-    --boja-plava: #0057B8;
-    --boja-plava-tamna: #003F86;
-    --boja-zlatna: #FFC72C;
-    --boja-ugalj: #101820;
+    /* Derived shades of the 3 base colors */
+    --c-light-90: rgba(246, 247, 248, 0.9);
+    --c-light-70: rgba(246, 247, 248, 0.7);
+    --c-light-40: rgba(246, 247, 248, 0.4);
+    --c-teal-70: rgba(56, 181, 171, 0.7);
+    --c-pink-50: rgba(237, 74, 111, 0.5);
+    --c-dark: #0d1f1e;
 
-    /* Povrsine */
-    --boja-pozadina: #F2F5F7;
-    --boja-povrsina: #FFFFFF;
-    --boja-polje: #FFFFFF;
+    /* Semantic mapping */
+    --pc: var(--c-pink);
+    --sc: var(--c-teal);
+    --bg: var(--c-light);
+    --text-color: var(--c-dark);
+    --border-color: var(--c-teal-70);
+    --hover-background-color: var(--c-light-70);
 
-    /* Tekst */
-    --boja-tekst: var(--boja-ugalj);
-    --boja-tekst-slaba: #5B6B7A;
-    --boja-na-primarnoj: #FFFFFF;
-    --boja-na-znacki: var(--boja-ugalj);
+    /* Surfaces & borders */
+    --surface: var(--c-light);
+    --surface-hover: var(--c-light-70);
+    --border-dark: var(--c-teal-70);
+    --border-input: var(--c-teal);
+    --text-on-dark: var(--c-light);
+    --text-muted: var(--c-teal);
+    --on-primary: var(--c-light);
+    --danger: var(--c-pink);
 
-    /* Linije i stanja */
-    --boja-ivica: rgba(16, 24, 32, 0.12);
-    --boja-ivica-jaka: rgba(16, 24, 32, 0.3);
-    --boja-hover: rgba(0, 87, 184, 0.07);
-    --boja-hover-jaka: rgba(0, 87, 184, 0.14);
-    --boja-fokus: rgba(0, 87, 184, 0.25);
-    --boja-senka: rgba(16, 24, 32, 0.1);
-
-    /* Namena boja */
-    --boja-primarna: var(--boja-crvena);
-    --boja-primarna-hover: var(--boja-crvena-tamna);
-    --boja-link: var(--boja-plava);
-    --boja-link-hover: var(--boja-plava-tamna);
-    --boja-lajk: var(--boja-crvena);
-    --boja-znacka: var(--boja-zlatna);
-    --boja-opasno: var(--boja-crvena);
-    --boja-akcent: var(--boja-plava);
-}
-
-/* ===== Tema: Nocna trka (tamna) =====
-   Ukljuci je sa <html data-theme="noc"> */
-[data-theme="noc"] {
-    --boja-pozadina: #0B1220;
-    --boja-povrsina: #121C2E;
-    --boja-polje: rgba(255, 255, 255, 0.05);
-
-    --boja-tekst: #F2F5F9;
-    --boja-tekst-slaba: rgba(242, 245, 249, 0.65);
-    --boja-na-primarnoj: #0B1220;
-    --boja-na-znacki: #0B1220;
-
-    --boja-ivica: rgba(255, 255, 255, 0.12);
-    --boja-ivica-jaka: rgba(255, 255, 255, 0.28);
-    --boja-hover: rgba(255, 255, 255, 0.07);
-    --boja-hover-jaka: rgba(77, 163, 255, 0.18);
-    --boja-fokus: rgba(200, 255, 0, 0.3);
-    --boja-senka: rgba(0, 0, 0, 0.45);
-
-    --boja-primarna: #C8FF00;
-    --boja-primarna-hover: #B2E600;
-    --boja-link: #4DA3FF;
-    --boja-link-hover: #7DBBFF;
-    --boja-lajk: #FF4D6D;
-    --boja-znacka: #FFC72C;
-    --boja-opasno: #FF4D6D;
-    --boja-akcent: #4DA3FF;
+    --hover-filter: brightness(1.1);
 }
 
 * {
@@ -74,8 +42,8 @@
 }
 
 body {
-    background-color: var(--boja-pozadina);
-    color: var(--boja-tekst);
+    background-color: var(--bg);
+    color: var(--text-color);
     min-height: 100vh;
     margin: 0;
     padding: 16px 0;
@@ -92,8 +60,8 @@ body {
     gap: 16px;
     width: 90%;
     max-width: 420px;
-    background-color: var(--boja-povrsina);
-    border: 1px solid var(--boja-ivica);
+    background-color: var(--c-teal-70);
+    border: 1px solid var(--border-dark);
     border-radius: 16px;
     padding: 32px 24px;
     box-shadow: 0 12px 32px var(--boja-senka);
@@ -113,7 +81,7 @@ body {
     font-weight: 800;
     font-size: 2.2rem;
     margin: 0;
-    color: var(--boja-tekst);
+    color: var(--text-color);
 }
 
 .login-input,
@@ -121,22 +89,22 @@ body {
     width: 100%;
     padding: 14px 12px;
     font-size: 1rem;
-    color: var(--boja-tekst);
-    background-color: var(--boja-polje);
-    border: 1px solid var(--boja-ivica);
+    color: var(--text-color);
+    background-color: var(--c-light);
+    border: 1px solid var(--border-dark);
     border-radius: 8px;
     outline: none;
 }
 
 .login-input:focus,
 .register-input:focus {
-    border-color: var(--boja-akcent);
-    box-shadow: 0 0 0 3px var(--boja-fokus);
+    border: 2px solid var(--c-pink);
+    background-color: #ffe88ee9;
 }
 
 .login-input::placeholder,
 .register-input::placeholder {
-    color: var(--boja-tekst-slaba);
+    color: var(--text-muted);
 }
 
 .login-button,
@@ -146,8 +114,8 @@ body {
     margin-top: 8px;
     font-size: 1rem;
     font-weight: 700;
-    color: var(--boja-na-primarnoj);
-    background-color: var(--boja-primarna);
+    color: var(--on-primary);
+    background-color: var(--pc);
     border: 0;
     border-radius: 999px;
     cursor: pointer;
@@ -155,46 +123,45 @@ body {
 
 .login-button:hover,
 .register-button:hover {
-    background-color: var(--boja-primarna-hover);
+    filter: var(--hover-filter);
 }
 
 .login-container hr,
 .register-container hr {
     width: 100%;
     border: 0;
-    border-top: 1px solid var(--boja-ivica);
+    border-top: 1px solid var(--border-dark);
 }
 
 h4,
 h5 {
-    color: var(--boja-tekst-slaba);
-    font-size: 1rem;
-    font-weight: 400;
+    color: var(--c-pink);
+    font-size: 1.2rem;
+    font-weight: 600;
     margin: 4px 0;
 }
 
 .login-new-to-button,
 .register-already-have-account-button {
-    width: 100%;
+    width: 80%;
     padding: 12px;
     font-size: 1rem;
     font-weight: 700;
-    color: var(--boja-tekst);
-    background-color: transparent;
-    border: 1px solid var(--boja-ivica-jaka);
-    border-radius: 999px;
+    background-color: white;
+    border: 1px solid var(--border-input);
+    border-radius: 12px;
     cursor: pointer;
 }
 
 .login-new-to-button:hover,
 .register-already-have-account-button:hover {
-    background-color: var(--boja-hover);
+    filter: var(--hover-filter);
 }
 
 .login-new-to-button a,
 .register-already-have-account-button a {
     display: block;
-    color: var(--boja-link);
+    color: var(--sc);
     text-decoration: none;
 }
 
@@ -205,6 +172,6 @@ h5 {
 }
 
 input:-webkit-autofill {
-    -webkit-text-fill-color: var(--boja-tekst);
-    -webkit-box-shadow: 0 0 0 100px var(--boja-polje) inset;
+    -webkit-text-fill-color: var(--text-color);
+    -webkit-box-shadow: 0 0 0 100px var(--c-light) inset;
 }
