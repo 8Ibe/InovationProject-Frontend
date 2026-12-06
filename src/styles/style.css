@@ -1,47 +1,39 @@
 :root {
-    /* ===== Bela pozadina + plava + jedan akcenat ===== */
+    /* === 3-COLOR PALETTE === */
+    /* Color 1: Light neutral */
+    --c-light: #f6f7f8;
+    /* Color 2: Teal */
+    --c-teal: #38b5ab;
+    /* Color 3: Pink/red */
+    --c-pink: #ed4a6f;
 
-    /* Osnovne boje */
-    --c-light: #FFFFFF;
-    --c-dark: #0F172A;
-    --c-blue: #0057B8;
-    --c-accent: #E4002B;
+    /* Derived shades of the 3 base colors */
+    --c-light-90: rgba(246, 247, 248, 0.9);
+    --c-light-70: rgba(246, 247, 248, 0.7);
+    --c-light-40: rgba(246, 247, 248, 0.4);
+    --c-teal-70: rgba(56, 181, 171, 0.7);
+    --c-pink-50: rgba(237, 74, 111, 0.5);
+    --c-dark: #0d1f1e;
 
-    /* Dodatne nijanse */
-    --c-muted: #5B6B7A;
-    --c-link: #0057B8;
-    --c-on-primary: #FFFFFF;
-    --c-on-secondary: #FFFFFF;
-
-    /* Izvedene providne nijanse */
-    --c-light-90: color-mix(in srgb, var(--c-light) 90%, transparent);
-
-    /* Semanticka mapa */
-    --pc: var(--c-accent);
-    --sc: var(--c-blue);
+    /* Semantic mapping */
+    --pc: var(--c-pink);
+    --sc: var(--c-teal);
     --bg: var(--c-light);
     --text-color: var(--c-dark);
-    --text-muted: var(--c-muted);
-    --text-on-dark: var(--c-light);
-    --surface: var(--c-light);
-    --surface-hover: color-mix(in srgb, var(--c-blue) 8%, var(--c-light));
-    --border-color: color-mix(in srgb, var(--c-blue) 22%, var(--c-light));
-    --border-dark: color-mix(in srgb, var(--c-blue) 22%, var(--c-light));
-    --border-input: color-mix(in srgb, var(--c-blue) 45%, var(--c-light));
-    --overlay: var(--c-light-90);
-    --backdrop: color-mix(in srgb, var(--c-dark) 55%, transparent);
-    --on-primary: var(--c-on-primary);
-    --on-secondary: var(--c-on-secondary);
-    --link: var(--c-link);
-    --link-hover: color-mix(in srgb, var(--c-link) 75%, var(--c-dark));
-    --focus: var(--c-blue);
-    --focus-ring: color-mix(in srgb, var(--c-blue) 30%, transparent);
-    --focus-bg: color-mix(in srgb, var(--c-blue) 8%, var(--c-light));
-    --danger: var(--c-accent);
-    --like: var(--c-accent);
-    --shadow: color-mix(in srgb, var(--c-dark) 16%, transparent);
+    --border-color: var(--c-teal-70);
+    --hover-background-color: var(--c-light-70);
 
-    --hover-filter: brightness(1.12);
+    /* Surfaces & borders */
+    --surface: var(--c-light);
+    --surface-hover: var(--c-light-70);
+    --border-dark: var(--c-teal-70);
+    --border-input: var(--c-teal);
+    --text-on-dark: var(--c-light);
+    --text-muted: var(--c-teal);
+    --on-primary: var(--c-light);
+    --danger: var(--c-pink);
+
+    --hover-filter: brightness(1.1);
 }
 
 * {
@@ -68,12 +60,10 @@ body {
     gap: 16px;
     width: 90%;
     max-width: 420px;
-    background-color: var(--surface);
-    border: 1px solid var(--border-input);
-    border-top: 6px solid var(--sc);
+    background-color: var(--c-teal-70);
+    border: 1px solid var(--border-dark);
     border-radius: 16px;
     padding: 32px 24px;
-    box-shadow: 0 12px 32px var(--shadow);
 }
 
 .login-form,
@@ -107,9 +97,8 @@ body {
 
 .login-input:focus,
 .register-input:focus {
-    border: 2px solid var(--focus);
-    background-color: var(--focus-bg);
-    box-shadow: 0 0 0 3px var(--focus-ring);
+    border: 2px solid var(--c-pink);
+    background-color: #ffe88ee9;
 }
 
 .login-input::placeholder,
@@ -145,7 +134,7 @@ body {
 
 h4,
 h5 {
-    color: var(--link);
+    color: var(--c-pink);
     font-size: 1.2rem;
     font-weight: 600;
     margin: 4px 0;
@@ -157,8 +146,7 @@ h5 {
     padding: 12px;
     font-size: 1rem;
     font-weight: 700;
-    color: var(--text-color);
-    background-color: var(--surface);
+    background-color: white;
     border: 1px solid var(--border-input);
     border-radius: 12px;
     cursor: pointer;
@@ -166,22 +154,17 @@ h5 {
 
 .login-new-to-button:hover,
 .register-already-have-account-button:hover {
-    background-color: var(--surface-hover);
+    filter: var(--hover-filter);
 }
 
 .login-new-to-button a,
 .register-already-have-account-button a {
     display: block;
-    color: var(--link);
+    color: var(--sc);
     text-decoration: none;
 }
 
-.login-new-to-button a:hover,
-.register-already-have-account-button a:hover {
-    color: var(--link-hover);
-    text-decoration: underline;
-}
-
+/* da autofill ne oboji polja u belo */
 input:-webkit-autofill {
     -webkit-text-fill-color: var(--text-color);
     -webkit-box-shadow: 0 0 0 100px var(--c-light) inset;

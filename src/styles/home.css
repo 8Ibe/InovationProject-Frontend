@@ -1,96 +1,56 @@
 :root {
-  /* ===== Bela pozadina + plava + jedan akcenat ===== */
+    /* === 3-COLOR PALETTE === */
+    /* Color 1: Light neutral */
+    --c-light: #f6f7f8;
+    /* Color 2: Teal */
+    --c-teal: #38b5ab;
+    /* Color 3: Pink/red */
+    --c-pink: #ed4a6f;
 
-  /* Osnovne boje */
-  --c-light: #FFFFFF;
-  --c-dark: #0F172A;
-  --c-blue: #0057B8;
-  --c-accent: #E4002B;
+    /* Derived shades of the 3 base colors */
+    --c-light-90: rgba(246, 247, 248, 0.9);
+    --c-light-70: rgba(246, 247, 248, 0.7);
+    --c-light-40: rgba(246, 247, 248, 0.4);
+    --c-light-20: rgba(246, 247, 248, 0.2);
+    --c-teal-70: rgba(56, 181, 171, 0.7);
+    --c-pink-50: rgba(237, 74, 111, 0.5);
+    --c-dark: #0d1f1e;
 
-  /* Dodatne nijanse */
-  --c-muted: #5B6B7A;
-  --c-link: #0057B8;
-  --c-on-primary: #FFFFFF;
-  --c-on-secondary: #FFFFFF;
-  --c-nav-text: #FFFFFF;
-  --c-nav-hover: color-mix(in srgb, #FFFFFF 14%, transparent);
+    /* Semantic mapping */
+    --pc: var(--c-pink);
+    --sc: var(--c-teal);
+    --bg: var(--c-light);
+    --text-color: var(--c-dark);
 
-  /* Izvedene providne nijanse */
-  --c-light-90: color-mix(in srgb, var(--c-light) 90%, transparent);
+    /* Surfaces & borders */
+    --surface: var(--c-light);
+    --surface-hover: var(--c-light-70);
+    --border-dark: var(--c-teal-70);
+    --border-input: var(--c-teal);
+    --text-on-dark: var(--c-light);
+    --text-muted: var(--c-teal);
+    --avatar-bg: var(--c-teal);
+    --overlay: var(--c-light-90);
+    --backdrop: var(--c-light-40);
+    --on-primary: var(--c-light);
+    --danger: var(--c-pink);
 
-  /* Semanticka mapa */
-  --pc: var(--c-accent);
-  --sc: var(--c-blue);
-  --bg: var(--c-light);
-  --text-color: var(--c-dark);
-  --text-muted: var(--c-muted);
-  --text-on-dark: var(--c-light);
-  --surface: var(--c-light);
-  --surface-hover: color-mix(in srgb, var(--c-blue) 8%, var(--c-light));
-  --border-color: color-mix(in srgb, var(--c-blue) 22%, var(--c-light));
-  --border-dark: color-mix(in srgb, var(--c-blue) 22%, var(--c-light));
-  --border-input: color-mix(in srgb, var(--c-blue) 45%, var(--c-light));
-  --avatar-bg: var(--c-blue);
-  --avatar-text: var(--c-on-secondary);
-  --overlay: var(--c-light-90);
-  --backdrop: color-mix(in srgb, var(--c-dark) 55%, transparent);
-  --on-primary: var(--c-on-primary);
-  --on-secondary: var(--c-on-secondary);
-  --nav-bg: var(--c-blue);
-  --nav-text: var(--c-nav-text);
-  --nav-hover: var(--c-nav-hover);
-  --link: var(--c-link);
-  --link-hover: color-mix(in srgb, var(--c-link) 75%, var(--c-dark));
-  --focus: var(--c-blue);
-  --focus-ring: color-mix(in srgb, var(--c-blue) 30%, transparent);
-  --focus-bg: color-mix(in srgb, var(--c-blue) 8%, var(--c-light));
-  --danger: var(--c-accent);
-  --like: var(--c-accent);
-  --shadow: color-mix(in srgb, var(--c-dark) 16%, transparent);
-
-  --hover-filter: brightness(1.12);
+    --hover-filter: brightness(1.1);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
   background: var(--bg);
   color: var(--text-color);
-  font-family: "Times New Roman", system-ui, -apple-system, "Segoe UI", sans-serif;
+font-family: "Times New Roman",system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-  color: inherit;
-}
-
-button {
-  cursor: pointer;
-  background: var(--sc);
-  border: 0;
-  color: var(--on-primary);
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: wait;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-.sivo {
-  color: var(--text-muted);
-  font-size: 14px;
-}
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: var(--sc); border: 0; color: var(--on-primary); }
+button:disabled { opacity: .5; cursor: wait; }
+[hidden] { display: none !important; }
+.sivo { color: var(--text-muted); font-size: 14px; }
 
 .layout {
   display: grid;
@@ -99,8 +59,7 @@ button:disabled {
   align-items: start;
 }
 
-.container,
-aside {
+.container, aside {
   position: sticky;
   top: 0;
   height: 100dvh;
@@ -108,17 +67,10 @@ aside {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: var(--nav-bg);
-  color: var(--nav-text);
+  background: var(--c-teal);
 }
 
-.logo {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  object-fit: cover;
-  margin: 0 12px;
-}
+.logo { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin: 0 12px; }
 
 .kartica {
   display: flex;
@@ -129,25 +81,11 @@ aside {
   border-radius: 999px;
   text-decoration: none;
   color: inherit;
-  background: transparent;
   font-size: 20px;
 }
-
-.kartica svg {
-  display: block;
-}
-
-.kartica b {
-  font-weight: 400;
-}
-
-.kartica.aktivna b {
-  font-weight: 700;
-}
-
-.kartica:hover {
-  background: var(--nav-hover);
-}
+.kartica b { font-weight: 400; }
+.kartica.aktivna b { font-weight: 700; }
+.kartica:hover { background: var(--surface-hover); }
 
 .primarno {
   background: var(--pc);
@@ -156,19 +94,10 @@ aside {
   padding: 12px 24px;
   border-radius: 999px;
 }
+.primarno:hover { filter: var(--hover-filter); }
+#post { margin-top: 12px; }
 
-.primarno:hover {
-  filter: var(--hover-filter);
-}
-
-#post {
-  margin-top: 12px;
-}
-
-main {
-  min-height: 100dvh;
-  border-inline: 1px solid var(--border-dark);
-}
+main { min-height: 100dvh; border-inline: 1px solid var(--border-dark); }
 
 .naslov {
   position: sticky;
@@ -186,22 +115,13 @@ main {
   width: 100%;
   text-align: left;
   padding: 20px 16px;
-  background: var(--surface);
   color: var(--text-muted);
   font-size: 19px;
   border-bottom: 1px solid var(--border-dark);
 }
 
-.post {
-  display: flex;
-  gap: 12px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border-dark);
-}
-
-.post:hover {
-  background: var(--surface-hover);
-}
+.post { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border-dark); }
+.post:hover { background: var(--surface-hover); }
 
 .avatar {
   flex: 0 0 42px;
@@ -210,40 +130,15 @@ main {
   display: grid;
   place-items: center;
   background: var(--avatar-bg);
-  color: var(--avatar-text);
+  color: var(--on-primary);
   font-weight: 700;
 }
 
-.sadrzaj {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.zaglavlje {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: baseline;
-}
-
-.oznaka {
-  font-size: 12px;
-  border: 1px solid var(--link);
-  color: var(--link);
-  padding: 1px 8px;
-  border-radius: 999px;
-}
-
-.post h2 {
-  font-size: 17px;
-  margin: 4px 0;
-}
-
-.opis {
-  white-space: pre-wrap;
-  line-height: 1.4;
-}
+.sadrzaj { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.zaglavlje { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.oznaka { font-size: 12px; border: 1px solid var(--pc); color: var(--pc); padding: 1px 8px; border-radius: 999px; }
+.post h2 { font-size: 17px; margin: 4px 0; }
+.opis { white-space: pre-wrap; line-height: 1.4; }
 
 .slika {
   display: block;
@@ -255,41 +150,14 @@ main {
   border-radius: 16px;
 }
 
-.akcije {
-  display: flex;
-  gap: 40px;
-  margin-top: 12px;
-}
+.akcije { display: flex; gap: 40px; margin-top: 12px; }
+.akcije button { color: var(--text-muted); background: transparent; }
+.akcije button:hover { color: var(--sc); }
+.akcije .lajkovano { color: var(--pc); }
 
-.akcije button {
-  color: var(--text-muted);
-  background: transparent;
-}
-
-.akcije button:hover {
-  color: var(--sc);
-}
-
-.akcije .lajkovano {
-  color: var(--like);
-}
-
-.komentari {
-  margin-top: 12px;
-  border-top: 1px solid var(--border-dark);
-}
-
-.komentar {
-  padding: 8px 0;
-  font-size: 15px;
-}
-
-.komentari form {
-  display: flex;
-  gap: 8px;
-  margin-top: 4px;
-}
-
+.komentari { margin-top: 12px; border-top: 1px solid var(--border-dark); }
+.komentar { padding: 8px 0; font-size: 15px; }
+.komentari form { display: flex; gap: 8px; margin-top: 4px; }
 .komentari input {
   flex: 1;
   min-width: 0;
@@ -300,145 +168,49 @@ main {
   padding: 8px 14px;
 }
 
-.status {
-  text-align: center;
-  color: var(--text-muted);
-  padding: 16px;
-}
+.status { text-align: center; color: var(--text-muted); padding: 16px; }
+.jos { display: block; width: 100%; padding: 16px; color: var(--sc); background: transparent; }
 
-.jos {
-  display: block;
-  width: 100%;
-  padding: 16px;
-  color: var(--link);
-  background: transparent;
-}
-
-.jos:hover {
-  color: var(--link-hover);
-  text-decoration: underline;
-}
-
-.kutija {
-  background: var(--surface);
-  color: var(--text-color);
-  border: 1px solid var(--border-dark);
-  border-radius: 16px;
-  padding: 16px;
-  display: grid;
-  gap: 6px;
-}
-
-.odbrojavanje {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--pc);
-}
+.kutija { background: var(--c-light); border: 1px solid var(--border-dark); border-radius: 16px; padding: 16px; display: grid; gap: 6px; }
+.odbrojavanje { font-size: 24px; font-weight: 700; color: var(--pc); }
 
 #post-dialog {
   margin: auto;
   width: 92%;
   max-width: 560px;
   padding: 20px;
-  background: var(--surface);
+  background: var(--c-light);
   color: var(--text-color);
   border: 1px solid var(--border-dark);
   border-radius: 16px;
-  box-shadow: 0 16px 48px var(--shadow);
 }
+#post-dialog::backdrop { background: var(--backdrop); }
 
-#post-dialog::backdrop {
-  background: var(--backdrop);
-}
-
-#forma {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-#forma input[type="text"],
-#forma textarea,
-#forma select {
-  background: var(--surface);
+#forma { display: flex; flex-direction: column; gap: 12px; }
+#forma input[type="text"], #forma textarea, #forma select {
+  background: var(--c-light);
   color: var(--text-color);
   border: 1px solid var(--border-dark);
   border-radius: 8px;
   padding: 12px;
   resize: vertical;
 }
-
-#forma input[type="text"]:focus,
-#forma textarea:focus,
-#forma select:focus {
-  outline: none;
-  border-color: var(--focus);
-  background: var(--focus-bg);
-  box-shadow: 0 0 0 3px var(--focus-ring);
-}
-
-#forma input[type="file"] {
-  display: block;
-  margin-top: 6px;
-}
-
-.dugmad {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-}
-
-#zatvori {
-  padding: 12px 20px;
-  border: 1px solid var(--border-input);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-muted);
-}
-
-#zatvori:hover {
-  background: var(--surface-hover);
-}
+#forma input[type="file"] { display: block; margin-top: 6px; }
+.dugmad { display: flex; justify-content: flex-end; gap: 12px; }
+#zatvori { padding: 12px 20px; border: 1px solid var(--border-input); border-radius: 999px; background: transparent; color: var(--text-muted); }
 
 @media (max-width: 1180px) {
-  .layout {
-    grid-template-columns: 250px minmax(0, 600px);
-  }
-
-  aside {
-    display: none;
-  }
+  .layout { grid-template-columns: 250px minmax(0, 600px); }
+  aside { display: none; }
 }
 
 @media (max-width: 700px) {
-  .layout {
-    grid-template-columns: 68px minmax(0, 1fr);
-  }
-
-  .container {
-    padding: 8px 4px;
-    align-items: center;
-  }
-
-  .logo {
-    margin: 0;
-    width: 40px;
-    height: 40px;
-  }
-
-  .kartica {
-    align-self: center;
-    padding: 10px;
-  }
-
-  .kartica b {
-    display: none;
-  }
-
-  #post {
-    padding: 10px 6px;
-    font-size: 12px;
-  }
+  .layout { grid-template-columns: 68px minmax(0, 1fr); }
+  .container { padding: 8px 4px; align-items: center; }
+  .logo { margin: 0; width: 40px; height: 40px; }
+  .kartica { align-self: center; padding: 10px; }
+  .kartica b { display: none; }
+  #post { padding: 10px 6px; font-size: 12px; }
 }
 
 /* Podesavanja */
@@ -448,124 +220,34 @@ main {
   max-width: 480px;
   max-height: 90dvh;
   padding: 20px;
-  background: var(--surface);
+  background: var(--c-light);
   color: var(--text-color);
   border: 1px solid var(--border-dark);
   border-radius: 16px;
-  box-shadow: 0 16px 48px var(--shadow);
 }
-
-.prozor::backdrop {
-  background: var(--backdrop);
-}
-
-.prozor form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.prozor label {
-  display: grid;
-  gap: 4px;
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
+.prozor::backdrop { background: var(--backdrop); }
+.prozor form { display: flex; flex-direction: column; gap: 12px; }
+.prozor label { display: grid; gap: 4px; font-size: 14px; color: var(--text-muted); }
 .prozor input {
-  background: var(--surface);
+  background: var(--c-light);
   color: var(--text-color);
   border: 1px solid var(--border-dark);
   border-radius: 8px;
   padding: 10px;
 }
-
-.prozor input:focus {
-  outline: none;
-  border-color: var(--focus);
-  background: var(--focus-bg);
-  box-shadow: 0 0 0 3px var(--focus-ring);
-}
-
-.prozor .dugmad {
-  flex-wrap: wrap;
-}
-
-#zatvori-postavke {
-  padding: 12px 20px;
-  border: 1px solid var(--border-input);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-muted);
-}
-
-#zatvori-postavke:hover {
-  background: var(--surface-hover);
-}
-
-#obrisi-nalog {
-  margin-right: auto;
-  color: var(--danger);
-  background: transparent;
-}
+.prozor .dugmad { flex-wrap: wrap; }
+#zatvori-postavke { padding: 12px 20px; border: 1px solid var(--border-input); border-radius: 999px; background: transparent; color: var(--text-muted); }
+#obrisi-nalog { margin-right: auto; color: var(--danger); background: transparent; }
 
 /* Obavestenja i mapa */
-aside {
-  overflow-y: auto;
-}
-
-aside .kutija {
-  flex-shrink: 0;
-}
-
-#znacka {
-  font-style: normal;
-  font-size: 12px;
-  font-weight: 700;
-  background: var(--pc);
-  color: var(--on-primary);
-  border-radius: 999px;
-  padding: 2px 7px;
-  margin-left: -8px;
-}
-
-#lista-obavestenja {
-  margin: 12px 0;
-}
-
-#lista-obavestenja p {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border-dark);
-  overflow-wrap: anywhere;
-}
-
-#zatvori-obavestenja {
-  padding: 12px 20px;
-  border: 1px solid var(--border-input);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-muted);
-}
-
-#zatvori-obavestenja:hover {
-  background: var(--surface-hover);
-}
-
-#mapa {
-  width: 100%;
-  height: 220px;
-  border: 0;
-  border-radius: 12px;
-}
-
-#mapa-link {
-  color: var(--link);
-}
-
-#mapa-link:hover {
-  color: var(--link-hover);
-  text-decoration: underline;
-}
+aside { overflow-y: auto; }
+aside .kutija { flex-shrink: 0; }
+#znacka { font-style: normal; font-size: 12px; font-weight: 700; background: var(--pc); color: var(--on-primary); border-radius: 999px; padding: 2px 7px; margin-left: -8px; }
+#lista-obavestenja { margin: 12px 0; }
+#lista-obavestenja p { padding: 10px 0; border-bottom: 1px solid var(--border-dark); overflow-wrap: anywhere; }
+#zatvori-obavestenja { padding: 12px 20px; border: 1px solid var(--border-input); border-radius: 999px; background: transparent; color: var(--text-muted); }
+#mapa { width: 100%; height: 220px; border: 0; border-radius: 12px; }
+#mapa-link { color: var(--sc); }
 
 /* Poruka koja sama nestane */
 #toast {
@@ -578,36 +260,11 @@ aside .kutija {
   border: 0;
   border-radius: 999px;
   background: var(--sc);
-  color: var(--on-secondary);
-  box-shadow: 0 8px 24px var(--shadow);
+  color: var(--on-primary);
 }
 
 /* Profilna slika */
-img.avatar {
-  width: 42px;
-  object-fit: cover;
-}
-
-.profilna {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-#pregled .avatar {
-  width: 88px;
-  height: 88px;
-  font-size: 28px;
-}
-
-#ukloni-avatar {
-  color: var(--link);
-  font-size: 14px;
-  background: transparent;
-}
-
-#ukloni-avatar:hover {
-  color: var(--link-hover);
-  text-decoration: underline;
-}
+img.avatar { width: 42px; object-fit: cover; }
+.profilna { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+#pregled .avatar { width: 88px; height: 88px; font-size: 28px; }
+#ukloni-avatar { color: var(--sc); font-size: 14px; background: transparent; }
