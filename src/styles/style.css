@@ -169,3 +169,10 @@ input:-webkit-autofill {
     -webkit-text-fill-color: var(--text-color);
     -webkit-box-shadow: 0 0 0 100px var(--c-light) inset;
 }
+
+.homepage-back-button {
+    width: 2.5rem;
+    position: absolute;
+    top: 16px;
+    left: 16px;
+}
