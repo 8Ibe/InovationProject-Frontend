@@ -1,4 +1,4 @@
-const API = "http://127.0.0.1:8000";
+const API = "https://maratalk-backend.onrender.com";
 const PO_STRANI = 20;
 const START = new Date("2027-04-17T09:00:00+02:00");
 
